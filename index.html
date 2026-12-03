@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0a10" />
+    <title>苍天已死 · The Uprising</title>
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="game-canvas" aria-label="苍天已死 3D 潜行游戏画布"></canvas>
+
+      <!-- 古风 HUD -->
+      <section id="hud" aria-live="polite">
+        <div class="hud-top">
+          <div class="hud-panel objective">
+            <span class="seal">令</span>
+            <span id="hud-objective">布置阵眼，广纳信徒</span>
+          </div>
+          <div class="hud-panel stealth" id="stealth-indicator">
+            <span class="stealth-label" id="stealth-label">隐秘</span>
+            <span class="stealth-bar"><i id="stealth-fill"></i></span>
+          </div>
+        </div>
+        <div class="hud-bottom">
+          <div class="hud-panel stats">
+            <span class="stat"><em>金</em><b id="hud-gold" aria-live="polite" aria-atomic="true">0</b></span>
+            <span class="stat"><em>徒</em><b id="hud-believers" aria-live="polite" aria-atomic="true">0/40</b></span>
+            <span class="stat"><em>眼</em><b id="hud-eyes" aria-live="polite" aria-atomic="true">0/4</b></span>
+            <span class="stat"><em>时</em><b id="hud-timer" aria-live="off">5:00</b></span>
+          </div>
+        </div>
+      </section>
+
+      <div id="prompt" class="prompt"></div>
+      <div id="alert" class="alert" role="status"></div>
+      <div id="celebration" aria-hidden="true"></div>
+
+      <!-- 天书入口 -->
+      <button id="book-icon" class="book-icon" type="button" aria-label="天书">天书</button>
+
+      <!-- 天书秘术面板 -->
+      <aside id="dev-panel" class="dev-panel" aria-label="天书秘术面板">
+        <header class="dev-head">天书 · 秘术控制</header>
+        <div class="dev-state">
+          <div><span>坐标</span><b id="dev-coords">(0, 0)</b></div>
+          <div><span>金币</span><b id="dev-gold">0</b></div>
+          <div><span>信徒</span><b id="dev-believers">0</b></div>
+          <div><span>阵眼</span><b id="dev-eyes">0/4</b></div>
+          <div class="dev-extra"><span id="dev-extra">—</span></div>
+        </div>
+        <div class="dev-actions">
+          <button id="dev-thunder" type="button"></button>
+          <button id="dev-swift" type="button"></button>
+          <button id="dev-gold" type="button"></button>
+          <button id="dev-summon" type="button"></button>
+          <button id="dev-staff" type="button"></button>
+          <button id="dev-eye" type="button"></button>
+        </div>
+        <footer class="dev-foot">快捷键 ` 呼出 / 收起</footer>
+      </aside>
+
+      <!-- 覆盖层 -->
+      <section id="overlay" hidden>
+        <div class="overlay-card">
+          <h1 id="overlay-title">苍天已死</h1>
+          <div id="overlay-body" class="overlay-body"></div>
+          <button id="overlay-btn" class="overlay-btn" type="button">起事</button>
+        </div>
+      </section>
+
+      <!-- 移动端控件 -->
+      <div id="touch-controls" aria-hidden="true">
+        <div id="touch-stick"><div id="touch-knob"></div></div>
+        <div class="touch-actions">
+          <button id="btn-sneak" type="button">潜</button>
+          <button id="btn-run" type="button">跑</button>
+          <button id="btn-eye" type="button">眼</button>
+          <button id="btn-assassinate" type="button">杀</button>
+          <button id="btn-ability1" type="button">雷</button>
+          <button id="btn-ability2" type="button">符</button>
+          <button id="btn-dev" type="button">书</button>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

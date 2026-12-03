@@ -1,0 +1,25 @@
+/* ---------- Accessibility: Focus States ---------- */
+button:focus-visible,
+.book-icon:focus-visible,
+.overlay-btn:focus-visible,
+.dev-actions button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(216, 178, 90, 0.3);
+}
+
+/* ---------- Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .stealth-bar.warning > i,
+  .stealth-bar.danger > i,
+  #stealth-indicator.spotted,
+  #hud-timer.urgent {
+    animation: none !important;
+  }
+}

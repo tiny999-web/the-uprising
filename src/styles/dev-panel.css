@@ -1,0 +1,100 @@
+/* ---------- 天书 icon ---------- */
+.book-icon {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  z-index: var(--z-book);
+  padding: 8px 12px;
+  background: var(--ink);
+  border: 1px solid var(--ink-border);
+  color: var(--gold);
+  font-family: inherit;
+  font-size: 0.86rem;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+
+.book-icon:hover, .book-icon.active {
+  background: rgba(80, 40, 20, 0.9);
+  border-color: var(--gold);
+  color: #ffe0a8;
+}
+
+/* ---------- 天书 panel ---------- */
+.dev-panel {
+  position: absolute;
+  top: calc(max(12px, env(safe-area-inset-top)) + 46px);
+  right: max(14px, env(safe-area-inset-right));
+  width: min(280px, 78vw);
+  z-index: var(--z-dev-panel);
+  background: linear-gradient(180deg, rgba(34, 22, 14, 0.95), rgba(18, 12, 10, 0.96));
+  border: 1px solid var(--gold-dim);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.7), inset 0 0 30px rgba(216, 178, 90, 0.06);
+  padding: 0 0 10px;
+  display: none;
+}
+
+.dev-panel.open { display: block; }
+
+.dev-head {
+  padding: 10px 14px;
+  background: linear-gradient(90deg, rgba(181, 50, 42, 0.5), transparent);
+  border-bottom: 1px solid var(--gold-dim);
+  color: var(--gold);
+  letter-spacing: 0.2em;
+  font-size: 0.92rem;
+}
+
+.dev-state {
+  padding: 10px 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 12px;
+  font-size: 0.82rem;
+}
+
+.dev-state > div { display: flex; justify-content: space-between; gap: 8px; }
+.dev-state span { color: var(--gold-dim); }
+.dev-state b { color: #f0e2bc; font-variant-numeric: tabular-nums; }
+.dev-extra { grid-column: 1 / -1; color: var(--gold-dim) !important; font-size: 0.74rem; }
+
+.dev-actions {
+  padding: 4px 10px 6px;
+  display: grid;
+  gap: 6px;
+}
+
+.dev-actions button {
+  width: 100%;
+  padding: 8px 10px;
+  background: rgba(216, 178, 90, 0.08);
+  border: 1px solid var(--gold-dim);
+  color: #f0e2bc;
+  font-family: inherit;
+  font-size: 0.84rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  text-align: left;
+  transition: background var(--transition-fast), border-color var(--transition-fast), transform 0.06s;
+}
+
+.dev-actions button:hover {
+  background: rgba(216, 178, 90, 0.2);
+  border-color: var(--gold);
+}
+
+.dev-actions button:active { transform: translateY(1px); }
+
+.dev-flash { animation: devflash 0.35s ease-out; }
+
+@keyframes devflash {
+  0% { background: rgba(255, 210, 120, 0.5); }
+  100% { background: rgba(216, 178, 90, 0.08); }
+}
+
+.dev-foot {
+  padding: 6px 14px 0;
+  font-size: 0.72rem;
+  color: var(--gold-dim);
+  letter-spacing: 0.08em;
+}

@@ -1,0 +1,106 @@
+/* ---------- Mobile ---------- */
+@media (pointer: coarse), (max-width: 860px) {
+  .objective { font-size: 0.8rem; max-width: 50vw; }
+  .seal { width: 24px; height: 24px; }
+  .stealth { min-width: 118px; }
+  .stealth-label { font-size: 0.72rem; }
+  .stats { gap: 10px; }
+  .stat b { font-size: 0.92rem; }
+  .stat em { font-size: 0.68rem; }
+
+  #touch-controls {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: var(--z-touch);
+  }
+
+  #touch-stick {
+    position: absolute;
+    left: max(20px, env(safe-area-inset-left));
+    bottom: max(24px, env(safe-area-inset-bottom));
+    width: clamp(104px, 30vw, 140px);
+    aspect-ratio: 1;
+    border: 1px solid var(--ink-border);
+    border-radius: var(--radius-full);
+    background: rgba(16, 12, 10, 0.4);
+    pointer-events: auto;
+    touch-action: none;
+  }
+
+  #touch-knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 42%;
+    aspect-ratio: 1;
+    border-radius: var(--radius-full);
+    background: var(--gold);
+    box-shadow: 0 0 18px var(--gold-glow);
+    transform: translate(-50%, -50%);
+  }
+
+  .touch-actions {
+    position: absolute;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(22px, env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    pointer-events: auto;
+  }
+
+  .touch-actions button {
+    width: clamp(48px, 13vw, 62px);
+    aspect-ratio: 1;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--ink-border);
+    background: rgba(16, 12, 10, 0.6);
+    color: var(--gold);
+    font-family: inherit;
+    font-size: 0.9rem;
+    touch-action: none;
+    transition: transform 0.1s, box-shadow 0.1s, background 0.1s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .touch-actions button:active {
+    background: rgba(181, 50, 42, 0.7);
+    color: #ffe9cf;
+    transform: scale(0.9);
+    box-shadow: 0 0 24px var(--gold-glow);
+  }
+
+  /* Ripple effect on touch */
+  .touch-actions button::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-full);
+    background: rgba(216, 178, 90, 0.3);
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .touch-actions button:active::after {
+    animation: ripple 0.6s ease-out;
+  }
+
+  @keyframes ripple {
+    0% {
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 1;
+    }
+    100% {
+      transform: translate(-50%, -50%) scale(2);
+      opacity: 0;
+    }
+  }
+
+  .dev-panel { width: min(300px, 86vw); }
+}

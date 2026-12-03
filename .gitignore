@@ -1,0 +1,9 @@
+node_modules/
+dist/
+test-results/
+artifacts/
+__pycache__/
+*.py[cod]
+.claude/
+*.log
+.DS_Store

@@ -1,0 +1,60 @@
+/* ---------- Color System ---------- */
+:root {
+  --gold: #d8b25a;
+  --gold-dim: #8a7440;
+  --gold-bright: #ffe680;
+  --gold-glow: rgba(216, 178, 90, 0.5);
+  --red: #b5322a;
+  --red-bright: #e0453a;
+  --red-glow: rgba(224, 69, 58, 0.55);
+  --green: #7fb069;
+  --yellow: #f0b429;
+  --ink: rgba(16, 12, 10, 0.82);
+  --ink-border: rgba(216, 178, 90, 0.35);
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.6);
+
+  /* ---------- Typography ---------- */
+  --font-family: "Songti SC", "Noto Serif SC", "STSong", "SimSun", serif;
+  --text-xs: 0.75rem;    /* 12px */
+  --text-sm: 0.875rem;   /* 14px */
+  --text-base: 1rem;     /* 16px */
+  --text-lg: 1.125rem;   /* 18px */
+  --text-xl: 1.25rem;    /* 20px */
+  --text-2xl: 1.5rem;    /* 24px */
+
+  /* ---------- Spacing (4px grid) ---------- */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+
+  /* ---------- Border Radius ---------- */
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+  --radius-full: 50%;
+
+  /* ---------- Z-Index Layers ---------- */
+  --z-hud: 10;
+  --z-prompt: 11;
+  --z-alert: 12;
+  --z-touch: 13;
+  --z-book: 14;
+  --z-dev-panel: 15;
+  --z-overlay: 20;
+
+  /* ---------- Transitions ---------- */
+  --transition-fast: 0.15s;
+  --transition-base: 0.2s;
+  --transition-slow: 0.3s;
+  --transition-easing: ease-out;
+
+  /* ---------- Global ---------- */
+  color: #e8dcc0;
+  background: #0b0a10;
+  font-family: var(--font-family);
+  font-synthesis: none;
+  text-rendering: geometricPrecision;
+}

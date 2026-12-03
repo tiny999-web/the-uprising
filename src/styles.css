@@ -1,0 +1,11 @@
+/* Main stylesheet - imports all UI modules */
+
+@import './styles/variables.css';
+@import './styles/base.css';
+@import './styles/hud.css';
+@import './styles/stealth.css';
+@import './styles/feedback.css';
+@import './styles/dev-panel.css';
+@import './styles/overlay.css';
+@import './styles/mobile.css';
+@import './styles/accessibility.css';

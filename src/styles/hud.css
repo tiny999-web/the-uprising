@@ -1,0 +1,101 @@
+/* ---------- HUD Container ---------- */
+#hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-hud);
+}
+
+.hud-top {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  left: max(14px, env(safe-area-inset-left));
+  right: max(14px, env(safe-area-inset-right));
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.hud-panel {
+  background: var(--ink);
+  border: 1px solid var(--ink-border);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+  padding: 9px 13px;
+}
+
+.objective {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  max-width: min(52vw, 520px);
+}
+
+.seal {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  background: var(--red);
+  color: #f6e7c8;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 0 0 1px rgba(255, 220, 180, 0.3);
+}
+
+/* ---------- Stats ---------- */
+.hud-bottom {
+  position: absolute;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  right: max(14px, env(safe-area-inset-right));
+}
+
+.stats {
+  display: flex;
+  gap: var(--space-lg);
+}
+
+.stat {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat em {
+  font-style: normal;
+  color: var(--gold-dim);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+}
+
+.stat b {
+  font-size: 1.05rem;
+  color: #f0e2bc;
+  font-weight: 700;
+  transition: transform var(--transition-base), color var(--transition-base);
+  display: inline-block;
+}
+
+.stat b.bump {
+  animation: stat-bump 0.3s ease-out;
+}
+
+@keyframes stat-bump {
+  0% { transform: scale(1); color: var(--gold); }
+  50% { transform: scale(1.15); color: var(--gold-bright); }
+  100% { transform: scale(1); }
+}
+
+#hud-timer.urgent {
+  color: var(--red-bright);
+  animation: timer-pulse 1s ease-in-out infinite;
+}
+
+@keyframes timer-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
